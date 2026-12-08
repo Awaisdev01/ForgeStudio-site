@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeStudio — a free AI coding studio for people learning to build</title>
+<meta name="description" content="ForgeStudio is a desktop studio where an AI agent builds real projects with you — explains like a tutor, edits like a colleague, and never asks for a credit card. macOS, Windows, Linux.">
+<meta property="og:title" content="ForgeStudio — the agent that teaches while it builds">
+<meta property="og:description" content="A free AI coding studio for students: 17 free providers, Tutor mode, Snap-Solve, SM-2 flashcards, an Image Lab that edits photos locally. No card, ever.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://awaisdev01.github.io/ForgeStudio-site/">
+<meta property="og:image" content="https://awaisdev01.github.io/ForgeStudio-site/img/shot-chat.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ForgeStudio — the agent that teaches while it builds">
+<meta name="twitter:description" content="Free AI coding studio for students. No card, ever.">
+<meta name="twitter:image" content="https://awaisdev01.github.io/ForgeStudio-site/img/shot-chat.png">
+<meta name="theme-color" content="#16150F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111'/><path d='M50 20 80 50 50 80 20 50z' fill='none' stroke='%2365A30D' stroke-width='8'/></svg>">
+<style>
+:root{
+  --paper:#F7F5F0; --ink:#16150F; --ink2:#4A4739; --mut:#6F6B5B; --hair:#DED9CC; --hair2:#C9C3B2;
+  --lime:#65A30D; --lime-deep:#3B5E10; --card:#FFFDF8;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Inter',-apple-system,sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.62;letter-spacing:-0.003em;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em}
+.k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime-deep)}
+
+/* ── nav ── */
+nav{position:sticky;top:0;z-index:40;background:rgba(247,245,240,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+.nav-in{display:flex;align-items:baseline;gap:26px;height:58px}
+.brand{font-family:var(--serif);font-size:21px;letter-spacing:.01em}
+.brand em{color:var(--lime-deep);font-style:italic}
+nav .links{margin-left:auto;display:flex;gap:24px;font-size:13.5px;color:var(--ink2)}
+nav .links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--lime)}
+nav .dl{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;border:1px solid var(--ink);padding:6px 14px;border-radius:2px;transition:.18s}
+nav .dl:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:840px){nav .links{display:none}}
+
+/* ── hero ── */
+.hero{padding:88px 0 40px;border-bottom:1px solid var(--hair)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;align-items:end}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.4vw,84px);line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+h1 em{font-style:italic;color:var(--lime-deep)}
+.hero-side{color:var(--ink2);font-size:15px;max-width:36ch;text-wrap:pretty;padding-bottom:10px}
+.hero-side b{color:var(--ink)}
+.hero-side .avail{margin-top:18px;font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing:.08em}
+.hero-ctas{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:12px;letter-spacing:.05em;padding:13px 22px;border-radius:3px;border:1px solid var(--ink);transition:.18s;display:inline-flex;align-items:center;gap:9px}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--lime-deep);border-color:var(--lime-deep)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* ── figures ── */
+figure.f{margin:0;border:1px solid var(--hair2);background:var(--card);padding:10px 10px 0;border-radius:6px}
+figure.f .bar{display:flex;align-items:center;gap:6px;padding:4px 6px 10px;color:var(--mut);font-family:var(--mono);font-size:10.5px}
+figure.f .bar i{width:8px;height:8px;border-radius:50%;background:var(--hair2)}
+figure.f img{border:1px solid var(--hair);border-radius:3px}
+figcaption{padding:10px 6px 8px;color:var(--mut);font-size:12.5px;display:flex;justify-content:space-between;gap:12px}
+figcaption .n{font-family:var(--mono);color:var(--lime-deep)}
+
+/* ── sections ── */
+section{padding:96px 0;border-bottom:1px solid var(--hair)}
+.sec{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,6.8fr);gap:56px}
+@media(max-width:900px){.sec{grid-template-columns:1fr;gap:28px}}
+.sec .left{position:sticky;top:90px;align-self:start}
+@media(max-width:900px){.sec .left{position:static}}
+.sec .num{font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing:.1em}
+.sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.01em;margin:12px 0 14px;text-wrap:balance}
+.sec .left p{color:var(--ink2);font-size:15px;max-width:34ch;text-wrap:pretty}
+
+/* ledger rows (features as an index, not cards) */
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:34px minmax(0,2.6fr) minmax(0,7fr);gap:18px;padding:20px 4px;border-bottom:1px solid var(--hair);align-items:baseline;transition:background .15s}
+.row:hover{background:var(--card)}
+.row .rn{font-family:var(--mono);font-size:11px;color:var(--mut)}
+.row b{font-weight:600;font-size:15.5px}
+.row p{color:var(--ink2);font-size:14px;text-wrap:pretty}
+.row .cmd{font-family:var(--mono);font-size:11px;color:var(--lime-deep);background:rgba(101,163,13,.09);padding:1px 7px;border-radius:3px}
+@media(max-width:700px){.row{grid-template-columns:24px 1fr}.row p{grid-column:2}}
+
+/* duo: two screenshots side by side */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:54px}
+@media(max-width:840px){.duo{grid-template-columns:1fr}}
+
+/* pull quote */
+.pull{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3vw,34px);line-height:1.25;max-width:24ch;color:var(--ink);text-wrap:balance}
+.pull b{color:var(--lime-deep);font-style:normal}
+
+/* download table */
+table.dl{width:100%;border-collapse:collapse;border-top:1px solid var(--ink)}
+table.dl th{padding:12px 6px;text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--hair2);font-weight:500}
+table.dl tr{border-bottom:1px solid var(--hair);transition:background .15s}
+table.dl tr:hover{background:var(--card)}
+table.dl td{padding:18px 6px;vertical-align:middle}
+a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2px solid var(--lime-deep);outline-offset:3px}
+table.dl .os{font-weight:600;font-size:15.5px;width:22%}
+table.dl .os svg{width:17px;height:17px;vertical-align:-3px;margin-right:9px;color:var(--ink2)}
+table.dl .file{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+table.dl .size{font-family:var(--mono);font-size:11px;color:var(--mut);width:12%}
+table.dl a.get{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;border:1px solid var(--ink);padding:8px 16px;border-radius:3px;white-space:nowrap;transition:.18s}
+table.dl a.get:hover{background:var(--ink);color:var(--paper)}
+.note{font-size:13.5px;color:var(--ink2);margin-top:20px;max-width:72ch;text-wrap:pretty}
+.note a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--lime)}
+
+/* faq */
+.faq2{columns:2;column-gap:44px}
+@media(max-width:840px){.faq2{columns:1}}
+.faq2 div{break-inside:avoid;margin-bottom:26px}
+.faq2 b{display:block;font-size:15px;margin-bottom:6px;font-weight:600}
+.faq2 p{color:var(--ink2);font-size:14px;text-wrap:pretty}
+
+/* footer */
+footer{padding:70px 0 80px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+.foot .word{font-family:var(--serif);font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.01em}
+.foot .word em{color:var(--lime-deep)}
+.foot .meta{color:var(--ink2);font-size:13px;text-align:right}
+.foot .meta a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--hair2)}
+.foot .meta a:hover{color:var(--lime-deep)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <button class="burger" id="burger" aria-label="Menu" style="display:none;background:none;border:1px solid var(--hair2);border-radius:3px;padding:6px 9px;font-size:14px;cursor:pointer;color:var(--ink)">≡</button>
+    <a class="brand" href="#top">Forge<em>Studio</em></a>
+    <div class="links">
+      <a href="#learn">Learning</a>
+      <a href="#create">Image Lab</a>
+      <a href="#engine">Free engine</a>
+      <a href="#questions">Questions</a>
+      <a href="https://github.com/Awaisdev01/ForgeStudio" target="_blank">Source (sign-in)</a>
+    </div>
+    <a class="dl" href="#download">DOWNLOAD — FREE</a>
+  </div>
+  <div id="mnav" style="display:none;border-top:1px solid var(--hair);padding:10px clamp(20px,4vw,44px) 16px;background:var(--paper)">
+    <div style="display:flex;flex-direction:column;gap:2px;font-size:14px">
+      <a href="#learn" style="padding:8px 0;border-bottom:1px solid var(--hair)">Learning</a>
+      <a href="#create" style="padding:8px 0;border-bottom:1px solid var(--hair)">Image Lab</a>
+      <a href="#engine" style="padding:8px 0;border-bottom:1px solid var(--hair)">Free engine</a>
+      <a href="#questions" style="padding:8px 0;border-bottom:1px solid var(--hair)">Questions</a>
+      <a href="https://github.com/Awaisdev01/ForgeStudio" target="_blank" style="padding:8px 0">Source ↗</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top"><header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="k" style="margin-bottom:22px">A coding studio · free, for students</div>
+        <h1>The agent that <em>teaches</em> while it builds.</h1>
+        <div class="hero-ctas">
+          <a class="btn solid" href="#download">Download for your OS ↓</a>
+          <a class="btn ghost" href="https://github.com/Awaisdev01/ForgeStudio" target="_blank">Read the source <span id="gh-stars" style="color:var(--mut);font-size:11px"></span></a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <p>Most AI tools hand you finished work. ForgeStudio builds real projects <b>with</b> you — explaining its reasoning, staging every edit for your review, and turning anything you learn into flashcards that schedule themselves.</p>
+        <div class="avail">macOS (Apple Silicon) · Windows 10/11 · Linux<br>17 free AI providers · no card, ever</div>
+      </div>
+    </div>
+    <figure class="f rv" style="margin-top:56px">
+      <div class="bar"><i></i><i></i><i></i><span style="margin:0 auto">forgestudio — forge-demo</span></div>
+      <img src="img/shot-chat.png" alt="ForgeStudio with the agent working inside a real project">
+      <figcaption><span>The whole studio: agent panel, real files, reviewable diffs.</span><span class="n">fig. 01</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<section id="learn">
+  <div class="wrap sec">
+    <div class="left rv">
+      <div class="num">01</div>
+      <h2>Made to make you better, not dependent.</h2>
+      <p>The features below don't exist because they're trendy. They exist because a student who understands their code becomes dangerous — and a student who copies stays stuck.</p>
+    </div>
+    <div>
+      <div class="rows rv">
+        <div class="row"><span class="rn">a.</span><b>Tutor mode</b><p>A fifth agent mode with one rule: <i>teach, don't cheat.</i> It answers questions with questions, gives hints in escalating levels, and reveals one step at a time — then checks you actually understood.</p></div>
+        <div class="row"><span class="rn">b.</span><b>Snap-Solve <span class="cmd">/solve</span></b><p>Photograph a math exercise, textbook page or exam question. You get the problem restated, what's known, every step with its reasoning first, a boxed answer, and a sanity check.</p></div>
+        <div class="row"><span class="rn">c.</span><b>Flashcards that schedule themselves</b><p>Any file, topic or solution becomes a deck. Review with Again / Hard / Good / Easy — the SM-2 algorithm spaces repetitions for you, due cards come first, and decks export straight into Anki.</p></div>
+        <div class="row"><span class="rn">d.</span><b>Repo Lore <span class="cmd">/tour</span></b><p>A read-only agent walks an unfamiliar codebase and writes a guided tour — ordered stops, why each file matters, and a first-week plan for contributing.</p></div>
+        <div class="row"><span class="rn">e.</span><b>Listen mode</b><p>Every reply has a speaker button. Offline text-to-speech, zero APIs — review a diff with your eyes closed.</p></div>
+      </div>
+      <div class="pull rv" style="margin-top:54px">“Nothing touches your files until <b>you approve it</b> — that's the whole product philosophy in one sentence.”</div>
+    </div>
+  </div>
+</section>
+
+<section id="create">
+  <div class="wrap">
+    <div class="sec">
+      <div class="left rv">
+        <div class="num">02</div>
+        <h2>An image lab that respects your photos.</h2>
+        <p>Free image models garble text and stamp watermarks — so ForgeStudio paints only the art, and renders your words as real typography. Editing your own photos happens on your machine.</p>
+      </div>
+      <div>
+        <div class="rows rv">
+          <div class="row"><span class="rn">a.</span><b>Say the edit, keep the pixels</b><p>“Make it warm and dramatic.” A model translates your sentence into 18 pixel parameters, applied locally on canvas — instant, unlimited, private.</p></div>
+          <div class="row"><span class="rn">b.</span><b>Background removal, offline</b><p>One tap, edge-feathered cutout, saved as transparent PNG. No upload. Works best on plain backgrounds, like all honest tools say.</p></div>
+          <div class="row"><span class="rn">c.</span><b>The poster composer</b><p>AI paints the art; your headline, sub-line and badge render as crisp CSS type in three layouts. ~7 seconds per poster.</p></div>
+          <div class="row"><span class="rn">d.</span><b>AI remix <span class="cmd">✨</span></b><p>A vision model studies your photo and reimagines it — your composition, fresh pixels, honestly labelled as a reimagining.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="duo">
+      <figure class="f rv"><div class="bar"><i></i><i></i><i></i></div><img src="img/shot-imagedit.png" alt="Image Lab edit tab with presets"><figcaption><span>Image Lab — edit tab with one-tap presets.</span><span class="n">fig. 02</span></figcaption></figure>
+      <figure class="f rv"><div class="bar"><i></i><i></i><i></i></div><img src="img/shot-decks.png" alt="Flashcard decks with spaced repetition"><figcaption><span>Study decks — SM-2 scheduling, Anki export.</span><span class="n">fig. 03</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="engine" style="background:var(--card)">
+  <div class="wrap sec">
+    <div class="left rv">
+      <div class="num">03</div>
+      <h2>The free-model engine, in plain words.</h2>
+      <p>ForgeStudio doesn't run its own AI. It aggregates the free tiers of real providers — and when one hits its daily cap, your chat doesn't die. It moves.</p>
+    </div>
+    <div>
+      <div class="rows rv">
+        <div class="row"><span class="rn">a.</span><b>Six lanes need nothing</b><p>Kilo, OVHcloud, Pollinations, flm, FreeAI and friends are wired in with no account at all. Install → chat. That's the whole onboarding.</p></div>
+        <div class="row"><span class="rn">b.</span><b>Free keys, no cards — ranked for you</b><p>Gemini, Groq, NVIDIA NIM (10,000 req/day), Mistral Codestral, Z.AI GLM, Cohere. The Keys pane ranks them and links each signup.</p></div>
+        <div class="row"><span class="rn">c.</span><b>Failover you can reorder</b><p>Lanes are an editable chain. Vision messages route to vision models automatically. Pre-warnings at 80% of any daily cap.</p></div>
+        <div class="row"><span class="rn">d.</span><b>Or go fully local</b><p>Ollama and LM Studio integration — the whole studio on your own machine, offline, unlimited.</p></div>
+        <div class="row"><span class="rn">e.</span><b>Keys encrypted, telemetry local</b><p>Provider keys encrypt with your OS keychain. Usage counters live in a local file and never leave it.</p></div>
+      </div>
+      <figure class="f rv" style="margin-top:54px"><div class="bar"><i></i><i></i><i></i></div><img src="img/shot-keys.png" alt="Keys and quota dashboard"><figcaption><span>Keys pane — ranked providers, live quota dashboard, 7-day history.</span><span class="n">fig. 04</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="craft">
+  <div class="wrap sec">
+    <div class="left rv">
+      <div class="num">04</div>
+      <h2>The unglamorous work, done.</h2>
+      <p>The details users notice on day thirty, not day one.</p>
+    </div>
+    <div>
+      <div class="rows rv">
+        <div class="row"><span class="rn">a.</span><b>Hunk-level diff review</b><p>Approve or discard individual hunks — not whole files.</p></div>
+        <div class="row"><span class="rn">b.</span><b>Checkpoints &amp; undo</b><p>Every auto-edit is checkpointed; restore any moment visually.</p></div>
+        <div class="row"><span class="rn">c.</span><b>Automatic updates</b><p>Checks at launch and every 6 hours, downloads in the background, one click to restart into the new version.</p></div>
+        <div class="row"><span class="rn">d.</span><b>Your data is yours</b><p>Export every chat, deck and setting as one JSON file. Import on any machine. API keys excluded, always.</p></div>
+        <div class="row"><span class="rn">e.</span><b>Accounts, quietly</b><p>Optional email accounts via Supabase — they add sync later, they are never a wall.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download" style="background:var(--ink);color:var(--paper)">
+  <div class="wrap">
+    <div class="sec" style="grid-template-columns:minmax(0,3.2fr) minmax(0,6.8fr)">
+      <div class="left rv">
+        <div class="num" style="color:#B8B4A2">05</div>
+        <h2 style="color:var(--paper)">Download.</h2>
+        <p style="color:#B8B4A2">Current release v2.24.0 — updates arrive inside the app after install. Built from the public source; verify it yourself.</p>
+      </div>
+      <div>
+        <table class="dl rv">
+          <thead>
+            <tr><th scope="col">Platform</th><th scope="col">File</th><th scope="col">Download</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td class="os"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.6 4.2 21 3v8.5h-9.4zM3 12.5h7.5v7.1L3 18.5zM11.6 12.5H21V21l-9.4-1.3z"/></svg>Windows</td>
+            <td class="file">ForgeStudio-Setup.exe · or Portable.exe</td>
+            <td><a class="get" href="https://github.com/Awaisdev01/ForgeStudio/releases/latest" target="_blank">GET →</a></td>
+          </tr>
+          <tr>
+            <td class="os"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.7 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.7-1-2.7-3.8zM14.4 5.3c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 2.9 1.1.1 2.2-.6 2.9-1.4z"/></svg>macOS</td>
+            <td class="file">ForgeStudio-mac.dmg · Apple Silicon</td>
+            <td><a class="get" href="https://github.com/Awaisdev01/ForgeStudio/releases/latest" target="_blank">GET →</a></td>
+          </tr>
+          <tr>
+            <td class="os"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-3 0-5.5 2.6-5.5 5.5V9H5.5C4.7 9 4 9.7 4 10.5V21c0 .8.7 1.5 1.5 1.5h13c.8 0 1.5-.7 1.5-1.5V10.5c0-.8-.7-1.5-1.5-1.5H17.5V7.5C17.5 4.6 15 2 12 2zm-3.5 5.5C8.5 5.4 10 4 12 4s3.5 1.4 3.5 3.5V9h-7z"/></svg>Linux</td>
+            <td class="file">ForgeStudio-linux.AppImage · chmod +x</td>
+            <td><a class="get" href="https://github.com/Awaisdev01/ForgeStudio/releases/latest" target="_blank">GET →</a></td>
+          </tr>
+          </tbody>
+        </table>
+        <div class="note" style="color:#B8B4A2">Android &amp; iOS are on the roadmap — ForgeStudio is a desktop studio today. The source lives in a private repository; downloads are on its Releases page (a free GitHub account that has access is needed to fetch them). Windows SmartScreen note: the app is unsigned (certificates cost money a free project shouldn't burn) — “More info → Run anyway”, or build it yourself.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="wrap sec">
+    <div class="left rv">
+      <div class="num">06</div>
+      <h2>Questions people actually ask.</h2>
+      <p>Straight answers, no marketing gloss.</p>
+    </div>
+    <div class="faq2 rv">
+      <div><b>Is it really free?</b><p>Yes. The app is open source and the AI runs on providers' free tiers — Gemini, Groq, NVIDIA, OVH and friends. There's no server of ours to bill for.</p></div>
+      <div><b>Do I need an API key to start?</b><p>No. Six lanes work the moment you launch. A free key (2 minutes, no card) unlocks bigger models and higher caps.</p></div>
+      <div><b>Where does my code go?</b><p>Your files stay on disk. Chat content — including files you attach or the agent reads — goes to the provider serving that request, like any AI assistant. Choose the local Ollama lane and nothing leaves your machine.</p></div>
+      <div><b>Why does Windows warn about the installer?</b><p>It's unsigned. Read the source, or build from it. SmartScreen: “More info → Run anyway”.</p></div>
+      <div><b>What can the agent do?</b><p>Read and edit files (staged as diffs), run commands and tests, start dev servers, take screenshots, generate images and posters, build flashcard decks, call MCP tools, search the web, export PRs.</p></div>
+      <div><b>Is there a paid plan?</b><p>No. Nothing to buy, no account required. If it's useful to you, star the repo and tell a classmate.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="word">Forge<em>Studio</em></div>
+      <div style="color:var(--mut);font-size:13px;margin-top:10px">Built by Awais Ur Rehman — for everyone learning to build.</div>
+    </div>
+    <div class="meta">
+      <a href="https://github.com/Awaisdev01/ForgeStudio" target="_blank">github.com/Awaisdev01/ForgeStudio</a><br>
+      <a href="https://github.com/Awaisdev01/ForgeStudio/releases" target="_blank">all releases</a> · <a href="mailto:awaisdev5765@gmail.com">awaisdev5765@gmail.com</a><br>
+      <span>© 2026 · free forever</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+// live star count + mobile menu
+(async () => { try { const r = await fetch('https://api.github.com/repos/Awaisdev01/ForgeStudio'); const d = await r.json(); if (d.stargazers_count != null) { const el = document.getElementById('gh-stars'); if (el) el.textContent = `★ ${d.stargazers_count}`; } } catch {} })();
+const bg = document.getElementById('burger'), mn = document.getElementById('mnav');
+if (bg) bg.addEventListener('click', () => { mn.style.display = mn.style.display === 'none' ? 'block' : 'none'; });
+mn?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { mn.style.display = 'none'; }));
+const showBurger = () => { bg.style.display = matchMedia('(max-width:840px)').matches ? 'block' : 'none'; };
+showBurger(); addEventListener('resize', showBurger);
+
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
